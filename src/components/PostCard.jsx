@@ -9,7 +9,15 @@ const backgrounds = {
   trending: "bg-gradient-to-br from-orange-200 via-red-200 to-purple-200",
 }
 
-function PostCard({ id, title, excerpt, category, type = "funny" }) {
+function PostCard({
+  id,
+  title,
+  excerpt,
+  category,
+  type = "funny",
+  likes = 0,
+  views = 0,
+}) {
   return (
     <article
       className={`relative min-h-[260px] overflow-hidden rounded-3xl p-7 shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl ${backgrounds[type]}`}
@@ -20,7 +28,7 @@ function PostCard({ id, title, excerpt, category, type = "funny" }) {
       </div>
 
       <div className="relative z-10 flex h-full flex-col">
-        
+
         {/* Category */}
         <div>
           <span className="inline-block rounded-full bg-white/80 px-4 py-2 text-sm font-bold">
@@ -29,7 +37,7 @@ function PostCard({ id, title, excerpt, category, type = "funny" }) {
         </div>
 
         {/* Content */}
-      <div className="mt-7 max-w-full">
+        <div className="mt-7 max-w-full">
           <h3 className="text-2xl font-black leading-tight md:text-3xl">
             {title}
           </h3>
@@ -39,14 +47,25 @@ function PostCard({ id, title, excerpt, category, type = "funny" }) {
           </p>
         </div>
 
+        {/* Stats */}
+        <div className="mt-5 flex items-center gap-4 text-sm font-semibold text-gray-700">
+          <span>
+            ❤️ {likes}
+          </span>
+
+          <span>
+            👀 {views}
+          </span>
+        </div>
+
         {/* Button */}
         <div className="mt-auto pt-6">
           <Link
-  to={`/story/${id}`}
-  className="inline-block rounded-full bg-black px-6 py-3 text-sm font-bold text-white transition hover:bg-gray-800"
->
-  Read story →
-</Link>
+            to={`/story/${id}`}
+            className="inline-block rounded-full bg-black px-6 py-3 text-sm font-bold text-white transition hover:bg-gray-800"
+          >
+            Read story →
+          </Link>
         </div>
 
       </div>
@@ -55,3 +74,4 @@ function PostCard({ id, title, excerpt, category, type = "funny" }) {
 }
 
 export default PostCard
+
