@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
-import API_URL from "../api"
 import { Link } from "react-router-dom"
+import API_URL from "../api"
 import PostCard from "../components/PostCard"
 import DailyQuestion from "../components/DailyQuestion"
 
@@ -32,6 +32,44 @@ function Home() {
 
     fetchPosts()
   }, [])
+
+  const categories = [
+    {
+      name: "Jokes",
+      emoji: "😂",
+      description: "Laugh out loud.",
+    },
+    {
+      name: "Funny Stories",
+      emoji: "🤣",
+      description: "Crazy stories and experiences.",
+    },
+    {
+      name: "Relationship",
+      emoji: "❤️",
+      description: "Love, dating and drama.",
+    },
+    {
+      name: "School",
+      emoji: "🎓",
+      description: "Student life and experiences.",
+    },
+    {
+      name: "Horror",
+      emoji: "👻",
+      description: "Scary stories and mysteries.",
+    },
+    {
+      name: "Memes",
+      emoji: "😂",
+      description: "Relatable and hilarious memes.",
+    },
+    {
+      name: "Dark Humor",
+      emoji: "💀",
+      description: "Savage jokes and dark twists.",
+    },
+  ]
 
   return (
     <main className="overflow-x-hidden">
@@ -80,67 +118,27 @@ function Home() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
 
-          <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
-            <div className="text-3xl">😂</div>
+          {categories.map((category) => (
+            <Link
+              key={category.name}
+              to="/categories"
+              className="rounded-2xl bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:p-6"
+            >
+              <div className="text-3xl">
+                {category.emoji}
+              </div>
 
-            <h4 className="mt-3 font-bold">
-              Jokes
-            </h4>
+              <h4 className="mt-3 font-bold">
+                {category.name}
+              </h4>
 
-            <p className="mt-1 text-sm leading-6 text-gray-500">
-              Laugh out loud.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
-            <div className="text-3xl">🤣</div>
-
-            <h4 className="mt-3 font-bold">
-              Funny Stories
-            </h4>
-
-            <p className="mt-1 text-sm leading-6 text-gray-500">
-              Crazy stories and experiences.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
-            <div className="text-3xl">❤️</div>
-
-            <h4 className="mt-3 font-bold">
-              Relationship
-            </h4>
-
-            <p className="mt-1 text-sm leading-6 text-gray-500">
-              Love, dating and drama.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
-            <div className="text-3xl">🎓</div>
-
-            <h4 className="mt-3 font-bold">
-              School
-            </h4>
-
-            <p className="mt-1 text-sm leading-6 text-gray-500">
-              Student life and experiences.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
-            <div className="text-3xl">👻</div>
-
-            <h4 className="mt-3 font-bold">
-              Horror
-            </h4>
-
-            <p className="mt-1 text-sm leading-6 text-gray-500">
-              Scary stories and mysteries.
-            </p>
-          </div>
+              <p className="mt-1 text-sm leading-6 text-gray-500">
+                {category.description}
+              </p>
+            </Link>
+          ))}
 
         </div>
 
@@ -223,8 +221,4 @@ function Home() {
 }
 
 export default Home
-
-
-
-
 
