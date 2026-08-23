@@ -28,6 +28,16 @@ const categories = [
     emoji: "👻",
     description: "Scary stories and mysteries.",
   },
+  {
+    name: "Memes",
+    emoji: "😂",
+    description: "Relatable, stupid and hilarious memes.",
+  },
+  {
+    name: "Dark Humor",
+    emoji: "💀",
+    description: "Edgy jokes, dark twists and savage humor.",
+  },
 ]
 
 function Categories() {
@@ -39,7 +49,9 @@ function Categories() {
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const response = await fetch(`${API_URL}/api/posts`)
+        const response = await fetch(
+          `${API_URL}/api/posts`
+        )
 
         if (!response.ok) {
           throw new Error("Failed to load posts")
@@ -66,28 +78,33 @@ function Categories() {
       )
     : []
 
+  const selectedCategoryData = categories.find(
+    (category) =>
+      category.name === selectedCategory
+  )
+
   return (
-    <main className="mx-auto max-w-6xl px-6 py-12">
+    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
 
       {/* Header */}
-      <section className="mb-12">
-        <p className="text-sm font-semibold uppercase tracking-widest">
+      <section className="mb-10 sm:mb-12">
+        <p className="text-xs font-semibold uppercase tracking-widest sm:text-sm">
           D LaughBox
         </p>
 
-        <h1 className="mt-3 text-4xl font-black md:text-5xl">
+        <h1 className="mt-3 text-3xl font-black sm:text-4xl md:text-5xl">
           Categories 📚
         </h1>
 
-        <p className="mt-4 max-w-2xl text-gray-600">
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
           Browse jokes, funny stories, relationships, school,
-          horror and more.
+          horror, memes, dark humor and more.
         </p>
       </section>
 
       {/* Categories */}
       <section>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
 
           {categories.map((category) => (
             <button
@@ -95,7 +112,7 @@ function Categories() {
               onClick={() =>
                 setSelectedCategory(category.name)
               }
-              className={`rounded-2xl bg-white p-6 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md ${
+              className={`rounded-2xl bg-white p-4 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:p-6 ${
                 selectedCategory === category.name
                   ? "ring-2 ring-black"
                   : ""
@@ -109,7 +126,7 @@ function Categories() {
                 {category.name}
               </h2>
 
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm leading-6 text-gray-500">
                 {category.description}
               </p>
             </button>
@@ -133,67 +150,68 @@ function Categories() {
       )}
 
       {/* Selected category */}
-      {!loading && !error && selectedCategory && (
-        <section className="mt-16">
+      {!loading &&
+        !error &&
+        selectedCategory && (
+          <section className="mt-12 sm:mt-16">
 
-          <div className="mb-6 flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">
-                Category
-              </p>
+            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
-              <h2 className="text-3xl font-black">
-                {categories.find(
-                  (category) =>
-                    category.name === selectedCategory
-                )?.emoji}{" "}
-                {selectedCategory}
-              </h2>
-            </div>
+              <div>
+                <p className="text-sm text-gray-500">
+                  Category
+                </p>
 
-            <button
-              onClick={() => setSelectedCategory(null)}
-              className="rounded-full border px-4 py-2 text-sm font-semibold hover:bg-gray-100"
-            >
-              Clear
-            </button>
-          </div>
+                <h2 className="text-2xl font-black sm:text-3xl">
+                  {selectedCategoryData?.emoji}{" "}
+                  {selectedCategory}
+                </h2>
+              </div>
 
-          {filteredPosts.length === 0 ? (
-            <div className="rounded-2xl bg-gray-50 p-10 text-center">
-              <p className="text-gray-500">
-                No stories in this category yet.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-
-              {filteredPosts.map((post) => (
-                <PostCard
-                  key={post.id}
-                  id={post.id}
-                  title={post.title}
-                  excerpt={post.excerpt}
-                  category={`${post.categories?.emoji || ""} ${
-                    post.categories?.name || ""
-                  }`}
-                  type={post.background}
-                />
-              ))}
+              <button
+                onClick={() =>
+                  setSelectedCategory(null)
+                }
+                className="self-start rounded-full border px-4 py-2 text-sm font-semibold hover:bg-gray-100"
+              >
+                Clear
+              </button>
 
             </div>
-          )}
 
-        </section>
-      )}
+            {filteredPosts.length === 0 ? (
+              <div className="rounded-2xl bg-gray-50 p-10 text-center">
+                <p className="text-gray-500">
+                  No posts in this category yet.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+                {filteredPosts.map((post) => (
+                  <PostCard
+                    key={post.id}
+                    id={post.id}
+                    title={post.title}
+                    excerpt={post.excerpt}
+                    category={`${post.categories?.emoji || ""} ${
+                      post.categories?.name || ""
+                    }`}
+                    type={post.background}
+                    likes={post.likes || 0}
+                    views={post.views || 0}
+                  />
+                ))}
+
+              </div>
+            )}
+
+          </section>
+        )}
 
     </main>
   )
 }
 
 export default Categories
-
-
-
-
 
